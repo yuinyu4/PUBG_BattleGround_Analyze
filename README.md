@@ -1,5 +1,4 @@
 # PUBG_BattleGround_Analyze
-![배틀그라운드 이미지](./image.jpg)
 # 📊 PUBG 데이터 분석 프로젝트
 
 ## 🧠 프로젝트 개요
