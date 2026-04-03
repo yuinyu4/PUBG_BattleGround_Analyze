@@ -1,1 +1,156 @@
-<h1>test</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>PUBG 데이터 분석 프로젝트</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Pretendard', sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #0d1117, #161b22);
+      border-bottom: 1px solid #30363d;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #8b949e;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      border-left: 4px solid #58a6ff;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    pre {
+      background: #161b22;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #30363d;
+    }
+
+    code {
+      color: #79c0ff;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #30363d;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #58a6ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #30363d;
+      color: #8b949e;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 PUBG 데이터 분석 프로젝트</h1>
+  <p>배틀그라운드 데이터를 활용한 분석 및 인사이트 도출</p>
+</header>
+
+<div class="container">
+
+  <section>
+    <h2>📌 프로젝트 개요</h2>
+    <div class="card">
+      <p>
+        PUBG 게임 데이터를 분석하여 플레이 패턴, 승률 요소,
+        주요 변수 간 관계를 파악하는 데이터 분석 프로젝트이다.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧠 분석 목표</h2>
+    <div class="card">
+      <ul>
+        <li>승률에 영향을 주는 요소 분석</li>
+        <li>킬 수, 이동 거리, 생존 시간 등의 관계 파악</li>
+        <li>데이터 기반 전략 도출</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 데이터 처리</h2>
+    <div class="card">
+      <p>데이터 전처리 및 정제 과정</p>
+      <pre><code>
+# 예시 코드
+import pandas as pd
+
+df = pd.read_csv("pubg.csv")
+df = df.dropna()
+      </code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 주요 분석</h2>
+    <div class="card">
+      <ul>
+        <li>킬 수 vs 승률</li>
+        <li>이동 거리 vs 생존 시간</li>
+        <li>아이템 사용량 분석</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 결과 및 인사이트</h2>
+    <div class="card">
+      <p>
+        높은 이동성과 적절한 교전이 승률에 큰 영향을 미친다.
+        단순히 킬 수가 높은 것보다 전략적인 플레이가 중요하다.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  ⓒ 2026 PUBG Data Analysis Project
+</footer>
+
+</body>
+</html>
