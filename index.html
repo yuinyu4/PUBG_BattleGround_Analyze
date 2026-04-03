@@ -4,58 +4,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PUBG 데이터 분석 프로젝트</title>
+<title>PUBG 데이터 분석</title>
 
 <style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
 body {
-    margin: 0;
-    font-family: "Pretendard", "Segoe UI", sans-serif;
-    background: #0d0d0d;
-    color: #eaeaea;
+    font-family: "Pretendard", sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.hero {
+    height: 100vh;
+    background: url('background.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #bbb;
 }
 
 .container {
-    width: 1100px;
+    width: 1000px;
     margin: auto;
-    padding: 60px 20px;
-}
-
-h1 {
-    font-size: 42px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-h2 {
-    font-size: 26px;
-    margin-top: 60px;
-    border-left: 4px solid #4f8cff;
-    padding-left: 12px;
-}
-
-h3 {
-    font-size: 18px;
-    margin-top: 30px;
-    color: #b0b0b0;
-}
-
-p {
-    line-height: 1.7;
-    color: #cfcfcf;
+    padding: 100px 20px;
 }
 
 .section {
-    margin-top: 40px;
+    margin-bottom: 120px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
 }
 
 .code {
-    background: #111;
-    padding: 16px;
+    background: #0d0d0d;
+    padding: 20px;
     border-radius: 10px;
-    overflow-x: auto;
     font-family: "Fira Code", monospace;
     font-size: 14px;
     line-height: 1.6;
+    overflow-x: auto;
 }
 
 .keyword { color: #c792ea; }
@@ -63,17 +89,28 @@ p {
 .string { color: #ecc48d; }
 .comment { color: #5c6370; }
 
-.card {
-    background: rgba(255,255,255,0.03);
-    padding: 20px;
-    border-radius: 14px;
-    margin-top: 20px;
+.sub {
+    margin-top: 10px;
+    color: #aaa;
+    line-height: 1.6;
 }
 
-.highlight {
+.analysis-block {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.analysis-block strong {
+    display: block;
+    margin-top: 8px;
+    color: #fff;
+}
+
+.conclusion {
     font-size: 20px;
     font-weight: 600;
-    color: #ffffff;
+    line-height: 1.8;
 }
 
 </style>
@@ -81,139 +118,104 @@ p {
 </head>
 <body>
 
+<section class="hero">
+    <div class="hero-content">
+        <h1>PUBG Data Analysis</h1>
+        <p>데이터 기반 플레이 전략 분석</p>
+    </div>
+</section>
+
 <div class="container">
 
-<h1>PUBG 데이터 분석 프로젝트</h1>
-<p>플레이어의 행동 데이터 분석을 통해 승률에 영향을 주는 핵심 요소를 도출하는 프로젝트</p>
+<div class="section">
+<h2>데이터 준비</h2>
 
-<h2>1. 데이터 준비 과정</h2>
 <div class="card">
-
-<h3>데이터 로드</h3>
 <div class="code">
 <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
 
 df = pd.read_csv(<span class="string">'train.csv'</span>)
-df.head()
-
-</div>
-
-<h3>결측치 처리</h3>
-<div class="code">
-df.isnull().sum()
 df = df.dropna()
-</div>
-
-<h3>불필요 컬럼 제거</h3>
-<div class="code">
 df = df.drop([<span class="string">'Id'</span>, <span class="string">'groupId'</span>, <span class="string">'matchId'</span>], axis=1)
-</div>
-
-<p>데이터의 정확도를 높이기 위해 결측치를 제거하고 분석에 필요 없는 식별자 컬럼을 삭제한다.</p>
 
 </div>
+<p class="sub">데이터 정제 과정을 통해 분석에 필요한 핵심 정보만 남긴다.</p>
+</div>
 
-<h2>2. 데이터 분석 과정</h2>
+</div>
+
+<div class="section">
+<h2>데이터 분석</h2>
+
 <div class="card">
-
-<h3>기본 통계 분석</h3>
 <div class="code">
-df.describe()
-</div>
-
-<h3>상관관계 분석</h3>
-<div class="code">
-<span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
-<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
-
 corr = df.corr()
-plt.figure(figsize=(12,10))
 sns.heatmap(corr)
-plt.show()
+</div>
+<p class="sub">변수 간 관계를 분석하여 영향력 있는 요소를 파악한다.</p>
+</div>
 
 </div>
 
-<p>각 변수 간 관계를 수치적으로 분석하여 어떤 요소가 승률에 영향을 주는지 확인한다.</p>
-
-</div>
-
-<h2>3. 시각화 과정</h2>
+<div class="section">
+<h2>시각화</h2>
 
 <div class="card">
-<h3>이동 거리와 승률 관계</h3>
 <div class="code">
 plt.scatter(df['walkDistance'], df['winPlacePerc'])
-plt.xlabel('walkDistance')
-plt.ylabel('winPlacePerc')
-plt.show()
 </div>
 
-<p>
-목적: 이동량과 생존 확률의 관계 파악
-<br>
-관찰: 이동 거리가 증가할수록 승률이 증가하는 경향
-<br>
-해석: 적극적으로 움직이는 플레이가 유리할 가능성
-</p>
+<div class="analysis-block">
+<strong>목적</strong>
+이동량과 생존 확률의 관계 분석
+
+<strong>관찰</strong>
+이동 거리가 증가할수록 승률 상승
+
+<strong>해석</strong>
+정적인 플레이보다 활동적인 전략이 유리
+
+</div>
 </div>
 
 <div class="card">
-<h3>킬 수와 승률 관계</h3>
 <div class="code">
 plt.scatter(df['kills'], df['winPlacePerc'])
-plt.xlabel('kills')
-plt.ylabel('winPlacePerc')
-plt.show()
 </div>
 
-<p>
-목적: 전투 성과와 승률 관계 분석
-<br>
-관찰: 킬 수가 증가할수록 승률 상승
-<br>
-해석: 공격적인 플레이가 일정 수준까지 유리
-</p>
+<div class="analysis-block">
+<strong>목적</strong>
+전투 능력과 승률 관계 분석
+
+<strong>관찰</strong>
+킬 수 증가 시 승률 상승
+
+<strong>해석</strong>
+공격적 플레이는 일정 수준까지 효과적
+
 </div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>결론</h2>
 
 <div class="card">
-<h3>전체 변수 관계 (히트맵)</h3>
-<div class="code">
-sns.heatmap(df.corr())
-plt.show()
-</div>
+<p class="conclusion">
+승률은 단순한 전투 능력보다 이동과 생존 전략에 더 큰 영향을 받는다.
+</p>
 
-<p>
-목적: 변수 간 전체적인 구조 파악
-<br>
-관찰: 이동, 생존 관련 변수들이 높은 상관관계
-<br>
-해석: 단순 전투보다 생존 전략이 중요
+<p class="sub">
+데이터 분석 결과, 이동 거리와 생존 관련 변수들이 가장 강한 상관관계를 보였다.
+킬 수 또한 중요한 요소이지만, 일정 수준 이후에는 영향력이 감소하는 경향을 보인다.
+
+결과적으로 높은 승률을 달성하기 위해서는
+단순히 많은 전투를 수행하는 것이 아니라,
+상황에 맞는 이동과 생존 중심 전략을 병행하는 것이 중요하다.
+
 </p>
 </div>
-
-<h2>4. 결론</h2>
-<div class="card">
-<p class="highlight">
-승률은 단순한 전투 능력보다 이동과 생존 전략에 더 크게 영향을 받는다.
-</p>
-
-<p>
-분석 결과, 이동 거리와 같은 활동성이 높은 변수들이 승률과 강한 상관관계를 보였으며,
-킬 수 역시 일정 수준까지는 긍정적인 영향을 미쳤다.
-
-그러나 과도한 전투 중심 플레이보다는
-적절한 이동과 상황 판단을 기반으로 한 생존 전략이 더 높은 성과로 이어진다.
-
-</p>
-
-<p>
-따라서 효과적인 플레이 전략은
-
-적극적인 이동 + 필요할 때만 전투 수행
-
-이라는 균형 잡힌 방식이라고 볼 수 있다.
-
-</p>
 
 </div>
 
