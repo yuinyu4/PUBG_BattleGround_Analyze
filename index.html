@@ -1,249 +1,223 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PUBG Data Analysis Project</title>
+<title>PUBG 데이터 분석 프로젝트</title>
 
 <style>
-/* ===== 기본 설정 ===== */
-* {
+body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    font-family: "Pretendard", "Segoe UI", sans-serif;
+    background: #0d0d0d;
+    color: #eaeaea;
 }
 
-body {
-    font-family: 'Pretendard', sans-serif;
-    background: #0a0a0a;
-    color: #eaeaea;
+.container {
+    width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 26px;
+    margin-top: 60px;
+    border-left: 4px solid #4f8cff;
+    padding-left: 12px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-top: 30px;
+    color: #b0b0b0;
+}
+
+p {
+    line-height: 1.7;
+    color: #cfcfcf;
+}
+
+.section {
+    margin-top: 40px;
+}
+
+.code {
+    background: #111;
+    padding: 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: "Fira Code", monospace;
+    font-size: 14px;
     line-height: 1.6;
 }
 
-/* ===== 네비게이션 ===== */
-nav {
-    position: fixed;
-    width: 100%;
-    top: 0;
-    padding: 20px 10%;
-    display: flex;
-    justify-content: space-between;
-    background: rgba(10,10,10,0.6);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-}
+.keyword { color: #c792ea; }
+.func { color: #82aaff; }
+.string { color: #ecc48d; }
+.comment { color: #5c6370; }
 
-nav h1 {
-    color: #b8ff57;
-}
-
-nav ul {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
-
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #b8ff57;
-}
-
-/* ===== 히어로 ===== */
-.hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 10%;
-}
-
-.hero h2 {
-    font-size: 80px;
-    font-weight: 800;
-}
-
-.hero span {
-    color: #b8ff57;
-}
-
-.hero p {
-    margin-top: 20px;
-    color: #aaa;
-}
-
-/* ===== 섹션 ===== */
-section {
-    padding: 120px 10%;
-}
-
-/* ===== 카드 ===== */
 .card {
     background: rgba(255,255,255,0.03);
-    border-radius: 20px;
-    padding: 30px;
-    margin-top: 30px;
-    border: 1px solid rgba(255,255,255,0.05);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #b8ff57;
-}
-
-/* ===== 코드 블록 ===== */
-pre {
-    background: #111;
     padding: 20px;
-    border-radius: 10px;
-    overflow-x: auto;
-    margin-top: 15px;
-}
-
-code {
-    color: #b8ff57;
-}
-
-/* ===== 애니메이션 ===== */
-.hidden {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.8s ease;
-}
-
-.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* ===== 버튼 ===== */
-.btn {
-    display: inline-block;
+    border-radius: 14px;
     margin-top: 20px;
-    padding: 10px 20px;
-    border: 1px solid #b8ff57;
-    color: #b8ff57;
-    text-decoration: none;
-    border-radius: 10px;
-    transition: 0.3s;
 }
 
-.btn:hover {
-    background: #b8ff57;
-    color: black;
+.highlight {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
 }
 
-/* ===== 반응형 ===== */
-@media (max-width: 768px) {
-    .hero h2 {
-        font-size: 40px;
-    }
-}
 </style>
-</head>
 
+</head>
 <body>
 
-<!-- 네비 -->
-<nav>
-    <h1>EK</h1>
-    <ul>
-        <li><a href="#about">소개</a></li>
-        <li><a href="#project">프로젝트</a></li>
-        <li><a href="#code">코드</a></li>
-    </ul>
-</nav>
+<div class="container">
 
-<!-- 히어로 -->
-<div class="hero">
-    <div>
-        <h2>PUBG <span>Data Analysis</span></h2>
-        <p>배틀그라운드 데이터를 분석하여 플레이 스타일과 승률을 개선하는 프로젝트</p>
-        <a href="#project" class="btn">자세히 보기</a>
-    </div>
+<h1>PUBG 데이터 분석 프로젝트</h1>
+<p>플레이어의 행동 데이터 분석을 통해 승률에 영향을 주는 핵심 요소를 도출하는 프로젝트</p>
+
+<h2>1. 데이터 준비 과정</h2>
+<div class="card">
+
+<h3>데이터 로드</h3>
+<div class="code">
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+df = pd.read_csv(<span class="string">'train.csv'</span>)
+df.head()
+
 </div>
 
-<!-- 소개 -->
-<section id="about" class="hidden">
-    <h2>📌 프로젝트 소개</h2>
-    <div class="card">
-        <p>
-            이 프로젝트는 PUBG 게임 데이터를 분석하여
-            플레이어의 행동 패턴과 승률에 영향을 미치는 요소를 찾는 것을 목표로 합니다.
-        </p>
-        <ul>
-            <li>킬 수 / 이동 거리 / 생존 시간 분석</li>
-            <li>승률과의 상관관계 분석</li>
-            <li>데이터 시각화</li>
-        </ul>
-    </div>
-</section>
+<h3>결측치 처리</h3>
+<div class="code">
+df.isnull().sum()
+df = df.dropna()
+</div>
 
-<!-- 프로젝트 -->
-<section id="project" class="hidden">
-    <h2>🚀 핵심 기능</h2>
-    <div class="card">
-        <h3>데이터 분석</h3>
-        <p>pandas를 활용하여 데이터 정제 및 분석 수행</p>
-    </div>
+<h3>불필요 컬럼 제거</h3>
+<div class="code">
+df = df.drop([<span class="string">'Id'</span>, <span class="string">'groupId'</span>, <span class="string">'matchId'</span>], axis=1)
+</div>
 
-    <div class="card">
-        <h3>시각화</h3>
-        <p>matplotlib / seaborn을 이용한 그래프 생성</p>
-    </div>
+<p>데이터의 정확도를 높이기 위해 결측치를 제거하고 분석에 필요 없는 식별자 컬럼을 삭제한다.</p>
 
-    <div class="card">
-        <h3>패턴 발견</h3>
-        <p>승률과 관련된 핵심 변수 도출</p>
-    </div>
-</section>
+</div>
 
-<!-- 코드 -->
-<section id="code" class="hidden">
-    <h2>💻 주요 코드 설명</h2>
+<h2>2. 데이터 분석 과정</h2>
+<div class="card">
 
-    <div class="card">
-        <h3>데이터 로드</h3>
-<pre><code>import pandas as pd
+<h3>기본 통계 분석</h3>
+<div class="code">
+df.describe()
+</div>
 
-df = pd.read_csv("pubg.csv")
-print(df.head())</code></pre>
-        <p>CSV 데이터를 불러와 분석을 시작합니다.</p>
-    </div>
+<h3>상관관계 분석</h3>
+<div class="code">
+<span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
 
-    <div class="card">
-        <h3>상관관계 분석</h3>
-<pre><code>correlation = df.corr()
-print(correlation['winPlacePerc'])</code></pre>
-        <p>승률과 관련된 주요 변수들을 찾습니다.</p>
-    </div>
+corr = df.corr()
+plt.figure(figsize=(12,10))
+sns.heatmap(corr)
+plt.show()
 
-    <div class="card">
-        <h3>시각화</h3>
-<pre><code>import matplotlib.pyplot as plt
+</div>
 
+<p>각 변수 간 관계를 수치적으로 분석하여 어떤 요소가 승률에 영향을 주는지 확인한다.</p>
+
+</div>
+
+<h2>3. 시각화 과정</h2>
+
+<div class="card">
+<h3>이동 거리와 승률 관계</h3>
+<div class="code">
+plt.scatter(df['walkDistance'], df['winPlacePerc'])
+plt.xlabel('walkDistance')
+plt.ylabel('winPlacePerc')
+plt.show()
+</div>
+
+<p>
+목적: 이동량과 생존 확률의 관계 파악
+<br>
+관찰: 이동 거리가 증가할수록 승률이 증가하는 경향
+<br>
+해석: 적극적으로 움직이는 플레이가 유리할 가능성
+</p>
+</div>
+
+<div class="card">
+<h3>킬 수와 승률 관계</h3>
+<div class="code">
 plt.scatter(df['kills'], df['winPlacePerc'])
-plt.show()</code></pre>
-        <p>킬 수와 승률 간의 관계를 시각적으로 확인합니다.</p>
-    </div>
-</section>
+plt.xlabel('kills')
+plt.ylabel('winPlacePerc')
+plt.show()
+</div>
 
-<script>
-// 스크롤 애니메이션
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting){
-            entry.target.classList.add('show');
-        }
-    });
-});
+<p>
+목적: 전투 성과와 승률 관계 분석
+<br>
+관찰: 킬 수가 증가할수록 승률 상승
+<br>
+해석: 공격적인 플레이가 일정 수준까지 유리
+</p>
+</div>
 
-document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
-</script>
+<div class="card">
+<h3>전체 변수 관계 (히트맵)</h3>
+<div class="code">
+sns.heatmap(df.corr())
+plt.show()
+</div>
+
+<p>
+목적: 변수 간 전체적인 구조 파악
+<br>
+관찰: 이동, 생존 관련 변수들이 높은 상관관계
+<br>
+해석: 단순 전투보다 생존 전략이 중요
+</p>
+</div>
+
+<h2>4. 결론</h2>
+<div class="card">
+<p class="highlight">
+승률은 단순한 전투 능력보다 이동과 생존 전략에 더 크게 영향을 받는다.
+</p>
+
+<p>
+분석 결과, 이동 거리와 같은 활동성이 높은 변수들이 승률과 강한 상관관계를 보였으며,
+킬 수 역시 일정 수준까지는 긍정적인 영향을 미쳤다.
+
+그러나 과도한 전투 중심 플레이보다는
+적절한 이동과 상황 판단을 기반으로 한 생존 전략이 더 높은 성과로 이어진다.
+
+</p>
+
+<p>
+따라서 효과적인 플레이 전략은
+
+적극적인 이동 + 필요할 때만 전투 수행
+
+이라는 균형 잡힌 방식이라고 볼 수 있다.
+
+</p>
+
+</div>
+
+</div>
 
 </body>
 </html>
