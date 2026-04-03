@@ -1,156 +1,249 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>PUBG 데이터 분석 프로젝트</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUBG Data Analysis Project</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Pretendard', sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      line-height: 1.6;
-    }
+<style>
+/* ===== 기본 설정 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    header {
-      padding: 60px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #0d1117, #161b22);
-      border-bottom: 1px solid #30363d;
-    }
+body {
+    font-family: 'Pretendard', sans-serif;
+    background: #0a0a0a;
+    color: #eaeaea;
+    line-height: 1.6;
+}
 
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
+/* ===== 네비게이션 ===== */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
 
-    header p {
-      color: #8b949e;
-    }
+nav h1 {
+    color: #b8ff57;
+}
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-    }
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
 
-    section {
-      margin-bottom: 50px;
-    }
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
 
-    h2 {
-      border-left: 4px solid #58a6ff;
-      padding-left: 10px;
-      margin-bottom: 15px;
-    }
+nav a:hover {
+    color: #b8ff57;
+}
 
-    pre {
-      background: #161b22;
-      padding: 15px;
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid #30363d;
-    }
+/* ===== 히어로 ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
 
-    code {
-      color: #79c0ff;
-    }
+.hero h2 {
+    font-size: 80px;
+    font-weight: 800;
+}
 
-    .card {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid #30363d;
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-      transition: 0.2s;
-    }
+.hero span {
+    color: #b8ff57;
+}
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #58a6ff;
-    }
+.hero p {
+    margin-top: 20px;
+    color: #aaa;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      border-top: 1px solid #30363d;
-      color: #8b949e;
+/* ===== 섹션 ===== */
+section {
+    padding: 120px 10%;
+}
+
+/* ===== 카드 ===== */
+.card {
+    background: rgba(255,255,255,0.03);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #b8ff57;
+}
+
+/* ===== 코드 블록 ===== */
+pre {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+code {
+    color: #b8ff57;
+}
+
+/* ===== 애니메이션 ===== */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== 버튼 ===== */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 1px solid #b8ff57;
+    color: #b8ff57;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #b8ff57;
+    color: black;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 40px;
     }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-<header>
-  <h1>🎮 PUBG 데이터 분석 프로젝트</h1>
-  <p>배틀그라운드 데이터를 활용한 분석 및 인사이트 도출</p>
-</header>
+<!-- 네비 -->
+<nav>
+    <h1>EK</h1>
+    <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#project">프로젝트</a></li>
+        <li><a href="#code">코드</a></li>
+    </ul>
+</nav>
 
-<div class="container">
-
-  <section>
-    <h2>📌 프로젝트 개요</h2>
-    <div class="card">
-      <p>
-        PUBG 게임 데이터를 분석하여 플레이 패턴, 승률 요소,
-        주요 변수 간 관계를 파악하는 데이터 분석 프로젝트이다.
-      </p>
+<!-- 히어로 -->
+<div class="hero">
+    <div>
+        <h2>PUBG <span>Data Analysis</span></h2>
+        <p>배틀그라운드 데이터를 분석하여 플레이 스타일과 승률을 개선하는 프로젝트</p>
+        <a href="#project" class="btn">자세히 보기</a>
     </div>
-  </section>
-
-  <section>
-    <h2>🧠 분석 목표</h2>
-    <div class="card">
-      <ul>
-        <li>승률에 영향을 주는 요소 분석</li>
-        <li>킬 수, 이동 거리, 생존 시간 등의 관계 파악</li>
-        <li>데이터 기반 전략 도출</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>📊 데이터 처리</h2>
-    <div class="card">
-      <p>데이터 전처리 및 정제 과정</p>
-      <pre><code>
-# 예시 코드
-import pandas as pd
-
-df = pd.read_csv("pubg.csv")
-df = df.dropna()
-      </code></pre>
-    </div>
-  </section>
-
-  <section>
-    <h2>📈 주요 분석</h2>
-    <div class="card">
-      <ul>
-        <li>킬 수 vs 승률</li>
-        <li>이동 거리 vs 생존 시간</li>
-        <li>아이템 사용량 분석</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>🔥 결과 및 인사이트</h2>
-    <div class="card">
-      <p>
-        높은 이동성과 적절한 교전이 승률에 큰 영향을 미친다.
-        단순히 킬 수가 높은 것보다 전략적인 플레이가 중요하다.
-      </p>
-    </div>
-  </section>
-
 </div>
 
-<footer>
-  ⓒ 2026 PUBG Data Analysis Project
-</footer>
+<!-- 소개 -->
+<section id="about" class="hidden">
+    <h2>📌 프로젝트 소개</h2>
+    <div class="card">
+        <p>
+            이 프로젝트는 PUBG 게임 데이터를 분석하여
+            플레이어의 행동 패턴과 승률에 영향을 미치는 요소를 찾는 것을 목표로 합니다.
+        </p>
+        <ul>
+            <li>킬 수 / 이동 거리 / 생존 시간 분석</li>
+            <li>승률과의 상관관계 분석</li>
+            <li>데이터 시각화</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 프로젝트 -->
+<section id="project" class="hidden">
+    <h2>🚀 핵심 기능</h2>
+    <div class="card">
+        <h3>데이터 분석</h3>
+        <p>pandas를 활용하여 데이터 정제 및 분석 수행</p>
+    </div>
+
+    <div class="card">
+        <h3>시각화</h3>
+        <p>matplotlib / seaborn을 이용한 그래프 생성</p>
+    </div>
+
+    <div class="card">
+        <h3>패턴 발견</h3>
+        <p>승률과 관련된 핵심 변수 도출</p>
+    </div>
+</section>
+
+<!-- 코드 -->
+<section id="code" class="hidden">
+    <h2>💻 주요 코드 설명</h2>
+
+    <div class="card">
+        <h3>데이터 로드</h3>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("pubg.csv")
+print(df.head())</code></pre>
+        <p>CSV 데이터를 불러와 분석을 시작합니다.</p>
+    </div>
+
+    <div class="card">
+        <h3>상관관계 분석</h3>
+<pre><code>correlation = df.corr()
+print(correlation['winPlacePerc'])</code></pre>
+        <p>승률과 관련된 주요 변수들을 찾습니다.</p>
+    </div>
+
+    <div class="card">
+        <h3>시각화</h3>
+<pre><code>import matplotlib.pyplot as plt
+
+plt.scatter(df['kills'], df['winPlacePerc'])
+plt.show()</code></pre>
+        <p>킬 수와 승률 간의 관계를 시각적으로 확인합니다.</p>
+    </div>
+</section>
+
+<script>
+// 스크롤 애니메이션
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
